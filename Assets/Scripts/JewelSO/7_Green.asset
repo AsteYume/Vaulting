@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b7a7f17893d23741ba209375b02e9ee, type: 3}
+  m_Name: 7_Green
+  m_EditorClassIdentifier: Assembly-CSharp::Jewel
+  nextJewel: {fileID: 11400000, guid: 558cf8323b6d43a4682d474bc8ee3d77, type: 2}
+  jewelPrefab: {fileID: 1243400840035422269, guid: 8499012bc75349d429716465245899d1, type: 3}
+  score: 28
