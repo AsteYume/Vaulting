@@ -7,6 +7,8 @@ public class GameManager : MonoBehaviour
     
     public event Action<int> OnGetScore;
 
+    public bool IsPlaying => _context.IsPlaying;
+
     private void Awake()
     {
         Init();

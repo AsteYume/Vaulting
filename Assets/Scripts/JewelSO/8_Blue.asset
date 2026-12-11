@@ -14,4 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Jewel
   nextJewel: {fileID: 11400000, guid: 71dd9df584175054b8c7530f09f5b7f6, type: 2}
   jewelPrefab: {fileID: 8319026824426696593, guid: 502dbda45e118604a94b603b14d74bd3, type: 3}
-  score: 36
+  type: 36

@@ -17,36 +17,26 @@ public class PoolManager : MonoBehaviour
     }
     
     // ================================================================================
-
+    
     private void Init()
     {
         _pools = new Dictionary<JewelSO, ObjectPool<Jewel>>();
     }
     
     // ================================================================================
-
-    public void MergeJewel(Jewel origin, Vector3 position)
+    
+    public ObjectPool<Jewel> GetPool(JewelSO jewelSO)
     {
-        Jewel nextJewel = _pools[origin.JewelSO.NextJewel].Get();
-        nextJewel.transform.position = position;
-        _pools[origin.JewelSO].Release(origin);
+        return _pools[jewelSO];
     }
     
     // ================================================================================
 
-    private ObjectPool<Jewel> GetPool(JewelSO jewelSO)
-    {
-        return _pools[jewelSO];
-    }
-
     private void FillPool()
     {
-        int count = 2;
-        _jewels.Reverse();
         foreach (JewelSO jewelSO in _jewels)
         {
-            FillJewel(jewelSO, count);
-            count++;
+            FillJewel(jewelSO, 2);
         }
     }
 
@@ -95,11 +85,14 @@ public class PoolManager : MonoBehaviour
     
     private void MergeJewel(Jewel main, Jewel target)
     {
-        Jewel nextJewel = _pools[main.JewelSO.NextJewel].Get();
         ObjectPool<Jewel> pool = _pools[main.JewelSO];
-        nextJewel.gameObject.transform.position = 
-            Vector3.Lerp(main.gameObject.transform.position, target.gameObject.transform.position, 0.5f);
-        _gameManager.GetScore((int)main.JewelSO.Type);
+        if (_gameManager.IsPlaying)
+        {
+            Jewel nextJewel = _pools[main.JewelSO.NextJewel].Get();
+            nextJewel.gameObject.transform.position = 
+                Vector3.Lerp(main.gameObject.transform.position, target.gameObject.transform.position, 0.5f);
+            _gameManager.GetScore((int)main.JewelSO.Type);
+        }
         pool.Release(main);
         pool.Release(target);
     }
@@ -107,12 +100,15 @@ public class PoolManager : MonoBehaviour
     private void GetJewel(Jewel jewel)
     {
         jewel.OnMerge += MergeJewel;
+        jewel.Rigidbody.linearVelocity = Vector3.zero;
+        jewel.OnActivate();
         jewel.gameObject.SetActive(true);
     }
 
     private void ReleaseJewel(Jewel jewel)
     {
         jewel.OnMerge -= MergeJewel;
+        jewel.OnDeactivate();
         jewel.gameObject.SetActive(false);
     }
 

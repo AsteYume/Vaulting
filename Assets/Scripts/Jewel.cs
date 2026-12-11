@@ -9,21 +9,23 @@ public class Jewel : MonoBehaviour
     private JewelSO _jewelSO;
     private GameObject _object;
     private ObjectPool<Jewel> _pool;
+    private bool _isLocked;
     private bool _isMerging;
     private JewelMerge _jewelMerge;
+    private Rigidbody _rigidbody;
     
+    public bool IsLocked => _isLocked;
     public bool IsMerging => _isMerging;
     public JewelSO JewelSO => _jewelSO;
+    public Rigidbody Rigidbody => _rigidbody;
 
     public event Action<Jewel, Jewel> OnMerge;
 
     private void Awake()
     {
         _jewelMerge = GetComponent<JewelMerge>();
+        _rigidbody = GetComponent<Rigidbody>();
     }
-    
-    
-    
 
     public Jewel(JewelSO jewelSO, GameObject obj)
     {
@@ -49,7 +51,13 @@ public class Jewel : MonoBehaviour
 
     public void OnDeactivate()
     {
+        _isLocked = false;
         _jewelMerge.OnMerge -= OnMerge;
+    }
+
+    public void EnterBox()
+    {
+        _isLocked = true;
     }
     
     // ================================================================================

@@ -3,7 +3,6 @@ using UnityEngine;
 
 public class JewelMerge : MonoBehaviour
 {
-    private int _jewelLayer = 1 << 10;
     private Jewel _jewel;
 
     public event Action<Jewel, Jewel> OnMerge;
