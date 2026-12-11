@@ -4,10 +4,10 @@ using UnityEngine;
 public class JewelSO : ScriptableObject
 {
     [SerializeField] private JewelSO nextJewel;
-    [SerializeField] private GameObject jewelPrefab;
-    [SerializeField] private int score;
+    [SerializeField] private Jewel jewelPrefab;
+    [SerializeField] private JewelEnum type;
     
-    public GameObject JewelPrefab => jewelPrefab;
+    public Jewel JewelPrefab => jewelPrefab;
     public JewelSO NextJewel => nextJewel;
-    public int Score => score;
+    public JewelEnum Type => type;
 }

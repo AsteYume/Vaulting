@@ -4,6 +4,7 @@ using System.Collections.Generic;
 
 public class PoolManager : MonoBehaviour
 {
+    [SerializeField] private GameManager _gameManager;
     [SerializeField] private List<JewelSO> _jewels;
     
     private Dictionary<JewelSO, ObjectPool<Jewel>> _pools;
@@ -12,6 +13,7 @@ public class PoolManager : MonoBehaviour
     {
         Init();
         ReadJewelList();
+        FillPool();
     }
     
     // ================================================================================
@@ -19,6 +21,47 @@ public class PoolManager : MonoBehaviour
     private void Init()
     {
         _pools = new Dictionary<JewelSO, ObjectPool<Jewel>>();
+    }
+    
+    // ================================================================================
+
+    public void MergeJewel(Jewel origin, Vector3 position)
+    {
+        Jewel nextJewel = _pools[origin.JewelSO.NextJewel].Get();
+        nextJewel.transform.position = position;
+        _pools[origin.JewelSO].Release(origin);
+    }
+    
+    // ================================================================================
+
+    private ObjectPool<Jewel> GetPool(JewelSO jewelSO)
+    {
+        return _pools[jewelSO];
+    }
+
+    private void FillPool()
+    {
+        int count = 2;
+        _jewels.Reverse();
+        foreach (JewelSO jewelSO in _jewels)
+        {
+            FillJewel(jewelSO, count);
+            count++;
+        }
+    }
+
+    private void FillJewel(JewelSO jewelSO, int count)
+    {
+        List<Jewel> jewels = new List<Jewel>();
+        ObjectPool<Jewel> pool = _pools[jewelSO];
+        for (int i = 0; i < count; i++)
+        {
+            jewels.Add(pool.Get());
+        }
+        foreach (Jewel jewel in jewels)
+        {
+            pool.Release(jewel);
+        }
     }
     
     private void ReadJewelList()
@@ -29,71 +72,55 @@ public class PoolManager : MonoBehaviour
         }
     }
 
-    private void FillPool()
-    {
-        int counts = 2;
-        _jewels.Reverse();
-        foreach (JewelSO jewel in _jewels)
-        {
-            var temp = new List<GameObject>();
-            for (int i = 0; i < counts; i++)
-            {
-                temp.Add(_pools[jewel].Get());
-            }
-            foreach (var obj in temp)
-        }
-    }
-    
-    // ================================================================================
 
-    private void FillJewel(JewelSO jewel, int counts)
-    {
-        var temp = new List<GameObject>();
-        for (int i = 0; i < counts; i++)
-        {
-            temp.Add(_pools[jewel].Get());
-        }
-
-        foreach (var obj in temp)
-        {
-            
-        }
-    }
-
-    private ObjectPool<Jewel> CreatePool(Jewel jewel)
+    private ObjectPool<Jewel> CreatePool(JewelSO jewelSO)
     {
         return new ObjectPool<Jewel>(
-            createFunc: () => CreateJewel(jewel),
-            actionOnGet: GetObject,
-            actionOnRelease: ReturnObject,
-            actionOnDestroy: DestoryObject,
+            createFunc: () => CreateObject(jewelSO),
+            actionOnGet: GetJewel,
+            actionOnRelease: ReleaseJewel,
+            actionOnDestroy: DestroyJewel,
             collectionCheck: true,
-            defaultCapacity: 10,
-            maxSize: 100
+            defaultCapacity: 32,
+            maxSize: 128
         );
     }
-    
-    private Jewel CreateJewel(JewelSO jewelSO)
+
+    private Jewel CreateObject(JewelSO jewelSO)
     {
-        GameObject obj = Instantiate(jewelSO.JewelPrefab, transform);
-        Jewel jewel = new Jewel(jewelSO, obj);
-        obj.SetActive(false);
+        Jewel jewel = Instantiate(jewelSO.JewelPrefab, transform);
+        jewel.SetPool(GetPool(jewelSO));
         return jewel;
     }
-
-    private void GetObject(GameObject obj)
+    
+    private void MergeJewel(Jewel main, Jewel target)
     {
-        obj.SetActive(true);
+        Jewel nextJewel = _pools[main.JewelSO.NextJewel].Get();
+        ObjectPool<Jewel> pool = _pools[main.JewelSO];
+        nextJewel.gameObject.transform.position = 
+            Vector3.Lerp(main.gameObject.transform.position, target.gameObject.transform.position, 0.5f);
+        _gameManager.GetScore((int)main.JewelSO.Type);
+        pool.Release(main);
+        pool.Release(target);
+    }
+    
+    private void GetJewel(Jewel jewel)
+    {
+        jewel.OnMerge += MergeJewel;
+        jewel.gameObject.SetActive(true);
     }
 
-    private void ReturnObject(GameObject obj)
+    private void ReleaseJewel(Jewel jewel)
     {
-        obj.SetActive(false);
+        jewel.OnMerge -= MergeJewel;
+        jewel.gameObject.SetActive(false);
     }
 
-    private void DestoryObject(GameObject obj)
+    private void DestroyJewel(Jewel jewel)
     {
-        obj.SetActive(false);
-        Destroy(obj);
+        jewel.gameObject.SetActive(false);
+        Destroy(jewel);
     }
+    
+    
 }

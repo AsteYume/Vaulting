@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: 1_Copper
   m_EditorClassIdentifier: Assembly-CSharp::Jewel
   nextJewel: {fileID: 11400000, guid: a287005d80157934e84e7f0b9c7805f5, type: 2}
-  jewelPrefab: {fileID: 8483389087900965631, guid: 859e989661b7818438d9400c786ab890, type: 3}
+  jewelPrefab: {fileID: -6174210317500532119, guid: 859e989661b7818438d9400c786ab890, type: 3}
   score: 1

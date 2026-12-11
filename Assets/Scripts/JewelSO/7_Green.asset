@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: 7_Green
   m_EditorClassIdentifier: Assembly-CSharp::Jewel
   nextJewel: {fileID: 11400000, guid: 558cf8323b6d43a4682d474bc8ee3d77, type: 2}
-  jewelPrefab: {fileID: 1243400840035422269, guid: 8499012bc75349d429716465245899d1, type: 3}
+  jewelPrefab: {fileID: 4011209443293721261, guid: 8499012bc75349d429716465245899d1, type: 3}
   score: 28
