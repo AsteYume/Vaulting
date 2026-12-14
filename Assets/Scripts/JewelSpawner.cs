@@ -10,10 +10,13 @@ public class JewelSpawner : MonoBehaviour
     [SerializeField] private GameObject _anchor;
 
     [SerializeField] private List<JewelSO> _jewelList;
+
+    private Jewel _jewel;
     
 
     private Random _rand = new Random();
     
+    private bool IsJewelPlaced => _jewel == null || _jewel.IsLocked;
     private Transform Spawnpoint => _anchor.transform;
 
     private void Update()
@@ -36,10 +39,11 @@ public class JewelSpawner : MonoBehaviour
 
     public void SpawnJewel()
     {
+        if (!IsJewelPlaced) return; 
         int value = _rand.Next(0, 5);
         JewelSO jewelSO = _jewelList[value];
-        Jewel jewel =  _poolManager.GetPool(jewelSO).Get();
-        jewel.transform.position = Spawnpoint.position;
+        _jewel = _poolManager.GetPool(jewelSO).Get();
+        _jewel.transform.position = Spawnpoint.position;
     }
 
     private void SpawnMergedJewel(JewelSO jewelSO, Vector3 position)

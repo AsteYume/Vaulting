@@ -48,10 +48,6 @@ public class Jewel : MonoBehaviour
         SetIsMerging(false);
     }
 
-    public void OnDeactivate()
-    {
-    }
-
     public void EnterBox()
     {
         _isLocked = true;

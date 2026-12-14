@@ -101,7 +101,6 @@ public class PoolManager : MonoBehaviour
     private void ReleaseJewel(Jewel jewel)
     {
         jewel.OnMerge -= MergeJewel;
-        jewel.OnDeactivate();
         jewel.gameObject.SetActive(false);
     }
 
