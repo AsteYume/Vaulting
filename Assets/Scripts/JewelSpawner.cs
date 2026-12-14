@@ -2,6 +2,7 @@ using System;
 using Random = System.Random;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Pool;
 
 public class JewelSpawner : MonoBehaviour
 {
@@ -14,20 +15,37 @@ public class JewelSpawner : MonoBehaviour
     private Random _rand = new Random();
     
     private Transform Spawnpoint => _anchor.transform;
-    
-    public event Action OnSpawn;
 
-    public void Update()
+    private void Update()
     {
         SpawnJewel();
     }
 
-    private void SpawnJewel()
+    public void MergeJewel(Jewel main, Jewel target)
+    {
+        ObjectPool<Jewel> pool = _poolManager.GetPool(main.JewelSO);
+        if (main.gameObject.activeSelf) pool.Release(main);
+        if (target.gameObject.activeSelf) pool.Release(target);
+        if (main.JewelSO.Type != JewelEnum.White)
+        {
+            JewelSO jewel = main.JewelSO;
+            Vector3 position = (main.transform.position + target.transform.position) / 2;
+            SpawnMergedJewel(jewel, position);
+        }
+    }
+
+    public void SpawnJewel()
     {
         int value = _rand.Next(0, 5);
         JewelSO jewelSO = _jewelList[value];
         Jewel jewel =  _poolManager.GetPool(jewelSO).Get();
         jewel.transform.position = Spawnpoint.position;
+    }
+
+    private void SpawnMergedJewel(JewelSO jewelSO, Vector3 position)
+    {
+        Jewel jewel = _poolManager.GetPool(jewelSO.NextJewel).Get();
+        jewel.transform.position = position;
     }
 
 

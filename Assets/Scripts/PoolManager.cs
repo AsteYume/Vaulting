@@ -5,6 +5,7 @@ using System.Collections.Generic;
 public class PoolManager : MonoBehaviour
 {
     [SerializeField] private GameManager _gameManager;
+    [SerializeField] private JewelSpawner _jewelSpawner;
     [SerializeField] private List<JewelSO> _jewels;
     
     private Dictionary<JewelSO, ObjectPool<Jewel>> _pools;
@@ -79,22 +80,14 @@ public class PoolManager : MonoBehaviour
     private Jewel CreateObject(JewelSO jewelSO)
     {
         Jewel jewel = Instantiate(jewelSO.JewelPrefab, transform);
+        jewel.SetJewelData(jewelSO);
         jewel.SetPool(GetPool(jewelSO));
         return jewel;
     }
     
     private void MergeJewel(Jewel main, Jewel target)
     {
-        ObjectPool<Jewel> pool = _pools[main.JewelSO];
-        if (_gameManager.IsPlaying)
-        {
-            Jewel nextJewel = _pools[main.JewelSO.NextJewel].Get();
-            nextJewel.gameObject.transform.position = 
-                Vector3.Lerp(main.gameObject.transform.position, target.gameObject.transform.position, 0.5f);
-            _gameManager.GetScore((int)main.JewelSO.Type);
-        }
-        pool.Release(main);
-        pool.Release(target);
+        _jewelSpawner.MergeJewel(main, target);
     }
     
     private void GetJewel(Jewel jewel)

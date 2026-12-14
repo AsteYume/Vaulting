@@ -5,8 +5,6 @@ public class JewelMerge : MonoBehaviour
 {
     private Jewel _jewel;
 
-    public event Action<Jewel, Jewel> OnMerge;
-
     private void Awake() => Init();
 
     private void Init()
@@ -19,9 +17,10 @@ public class JewelMerge : MonoBehaviour
         if (_jewel.IsMerging
             || !collision.gameObject.TryGetComponent(out Jewel jewel)
             || jewel.JewelSO.Type != _jewel.JewelSO.Type
-            || jewel.IsMerging) return;
-        _jewel.Merging();
-        jewel.Merging();
-        OnMerge?.Invoke(_jewel, jewel);
+            || jewel.IsMerging
+            || GetInstanceID() > jewel.GetInstanceID()) return;
+        _jewel.SetIsMerging(true);
+        jewel.SetIsMerging(true);
+        _jewel.Merge(_jewel,jewel);
     }
 }
