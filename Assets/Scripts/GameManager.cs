@@ -1,11 +1,11 @@
 using System;
+using TMPro;
 using UnityEngine;
 
 public class GameManager : MonoBehaviour
 {
     private GameContext _context;
-    
-    public event Action<int> OnGetScore;
+    [SerializeField] private TextMeshProUGUI _text;
 
     public bool IsPlaying => _context.IsPlaying;
 
@@ -13,17 +13,22 @@ public class GameManager : MonoBehaviour
     {
         Init();
     }
-    
-    public void GetScore(int value)
-    {
-        OnGetScore?.Invoke(value);
-        _context.GetScore(value);
-    }
 
     private void Init()
     {
         if (_context == null) _context = new GameContext();
-        _context.InitializeField();
+        _context.GameStart();
+    }
+
+    public void GetScore(int score)
+    {
+        _context.GetScore(score);
+        _text.text = "Score: " + _context.CurrentScore;
+    }
+
+    public void GameOver()
+    {
+        
     }
     
 }

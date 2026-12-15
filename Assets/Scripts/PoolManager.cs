@@ -109,6 +109,4 @@ public class PoolManager : MonoBehaviour
         jewel.gameObject.SetActive(false);
         Destroy(jewel);
     }
-    
-    
 }

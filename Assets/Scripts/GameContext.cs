@@ -8,6 +8,7 @@ public class GameContext
 
     public void GameStart()
     {
+        InitializeField();
         _isPlaying = true;
     }
 
@@ -21,7 +22,7 @@ public class GameContext
         _currentScore += value;
     }
 
-    public void InitializeField()
+    private void InitializeField()
     {
         _currentScore = 0;
     }
